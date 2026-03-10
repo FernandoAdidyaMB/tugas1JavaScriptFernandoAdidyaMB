@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas 1 - JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 40px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #4285f4;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3367d6;
+    }
+    .result {
+      margin: 10px 0;
+      padding: 10px;
+      background: #e8f0fe;
+      border-left: 5px solid #4285f4;
+    }
+    .result strong {
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>Menghitung Luas Bangun Datar</h1>
+  <div class="container">
+    <form id="formBangunDatar">
+      <label>Panjang:</label>
+      <input type="number" id="panjang" value="10">
+
+      <label>Lebar:</label>
+      <input type="number" id="lebar" value="5">
+
+      <label>Sisi (Bujur Sangkar):</label>
+      <input type="number" id="sisi" value="7">
+
+      <label>Alas (Segitiga):</label>
+      <input type="number" id="alas" value="8">
+
+      <label>Tinggi (Segitiga):</label>
+      <input type="number" id="tinggi" value="6">
+
+      <button type="button" onclick="hitungLuas()">Hitung Luas</button>
+    </form>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    // ============================================================
+    // By. Fernando Adidya Marulitua Bong
+    // Universitas Bhayangkara Jakarta Raya
+    // ============================================================
+
+    // Fungsi menghitung luas persegi panjang
+    // Tujuan: menghitung area dari bangun datar persegi panjang
+    // Rumus: panjang * lebar
+    // Parameter: panjang (number), lebar (number)
+    // Return: hasil perkalian panjang dan lebar
+    function luasPersegiPanjang(panjang, lebar) {
+      return panjang * lebar;
+    }
+
+    // Fungsi menghitung luas bujur sangkar
+    // Tujuan: menghitung area dari bangun datar bujur sangkar
+    // Rumus: sisi * sisi
+    // Parameter: sisi (number)
+    // Return: hasil perkalian sisi dengan sisi
+    function luasBujurSangkar(sisi) {
+      return sisi * sisi;
+    }
+
+    // Fungsi menghitung luas segitiga
+    // Tujuan: menghitung area dari bangun datar segitiga
+    // Rumus: 1/2 * alas * tinggi
+    // Parameter: alas (number), tinggi (number)
+    // Return: hasil perkalian 0.5 dengan alas dan tinggi
+    function luasSegitiga(alas, tinggi) {
+      return 0.5 * alas * tinggi;
+    }
+
+    // Fungsi utama untuk mengambil input dari form dan menampilkan hasil
+    // Tujuan: menghubungkan input pengguna dengan perhitungan luas
+    // Langkah:
+    // 1. Ambil nilai dari form
+    // 2. Panggil fungsi luasPersegiPanjang, luasBujurSangkar, luasSegitiga
+    // 3. Tampilkan hasil ke halaman web dan console
+    function hitungLuas() {
+      // Ambil nilai dari input form
+      let panjang = parseFloat(document.getElementById("panjang").value);
+      let lebar = parseFloat(document.getElementById("lebar").value);
+      let sisi = parseFloat(document.getElementById("sisi").value);
+      let alas = parseFloat(document.getElementById("alas").value);
+      let tinggi = parseFloat(document.getElementById("tinggi").value);
+
+      // Hitung hasil dengan memanggil fungsi masing-masing
+      let hasilPersegiPanjang = luasPersegiPanjang(panjang, lebar);
+      let hasilBujurSangkar = luasBujurSangkar(sisi);
+      let hasilSegitiga = luasSegitiga(alas, tinggi);
+
+      // Tampilkan hasil ke halaman dengan format rapi
+      document.getElementById("hasil").innerHTML = `
+        <h3>Hasil Perhitungan:</h3>
+        <div class="result"><strong>Luas Persegi Panjang:</strong> ${hasilPersegiPanjang}</div>
+        <div class="result"><strong>Luas Bujur Sangkar:</strong> ${hasilBujurSangkar}</div>
+        <div class="result"><strong>Luas Segitiga:</strong> ${hasilSegitiga}</div>
+      `;
+
+      // Juga tampilkan di console untuk verifikasi
+      console.log("Luas Persegi Panjang:", hasilPersegiPanjang);
+      console.log("Luas Bujur Sangkar:", hasilBujurSangkar);
+      console.log("Luas Segitiga:", hasilSegitiga);
+    }
+  </script>
+</body>
+</html>
